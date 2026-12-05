@@ -1,0 +1,79 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "status",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-10",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gzoom_licenses",
+      "database_id": "c8b1f195-5b3f-435a-9e33-f1a49b171dad",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "CHECKS",
+        "queue": "bunit"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "bunit",
+        "max_batch_size": 5,
+        "max_batch_timeout": 0,
+        "max_concurrency": 20,
+        "max_retries": 3
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SCHEDULER",
+        "class_name": "MonitorScheduler"
+      },
+      {
+        "name": "CHECK_RUNNERS",
+        "class_name": "MonitorRunner"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "scheduler-1",
+      "new_sqlite_classes": [
+        "MonitorScheduler"
+      ]
+    },
+    {
+      "tag": "runners-1",
+      "new_sqlite_classes": [
+        "MonitorRunner"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@am25/monitor",
+  "version": "0.14.0",
+  "private": true,
+  "description": "Install and maintain Monitor by AM25 on your Cloudflare account",
+  "type": "module",
+  "bin": { "monitor": "bin/monitor.mjs" },
+  "files": ["bin/", "src/", "runtime/", "LICENSE", "NOTICE", "README.md"],
+  "engines": { "node": "24.22.1" },
+  "dependencies": { "wrangler": "4.149.0" },
+  "scripts": { "prepublishOnly": "node src/publish-guard.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/am25-labs/monitor.git",
+    "directory": "packages/cli"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Alejandro Mártir",
+    "url": "https://alemartir.com"
+  },
+  "homepage": "https://github.com/am25-labs/monitor#readme",
+  "bugs": {
+    "url": "https://github.com/am25-labs/monitor/issues"
+  },
+  "keywords": [
+    "monitoring",
+    "uptime",
+    "status-page",
+    "heartbeats",
+    "cloudflare",
+    "workers",
+    "cli",
+    "am25",
+    "monitor"
+  ]
+}
